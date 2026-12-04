@@ -11,7 +11,7 @@ public class Main {
         int[] dp = new int[MAXN+1];
         Arrays.fill(dp, -1); 
 
-        Queue<Node> q = new ArrayDeque<>();
+        Deque<Node> q = new ArrayDeque<>();
         q.offer(new Node(n, 0));
 
         while(!q.isEmpty()){
@@ -27,9 +27,9 @@ public class Main {
 
             dp[num]=cnt;
 
-            if(2*num<=MAXN && dp[2*num]==-1) q.offer(new Node(num*2, cnt));
-            if(num>0 && dp[num-1]==-1) q.offer(new Node(num-1, cnt+1));
-            if(num<MAXN && dp[num+1]==-1) q.offer(new Node(num+1, cnt+1));
+            if(2*num<=MAXN && dp[2*num]==-1) q.offerFirst(new Node(num*2, cnt));
+            if(num>0 && dp[num-1]==-1) q.offerLast(new Node(num-1, cnt+1));
+            if(num<MAXN && dp[num+1]==-1) q.offerLast(new Node(num+1, cnt+1));
             
         }
     }
