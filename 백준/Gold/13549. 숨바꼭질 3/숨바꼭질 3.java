@@ -9,9 +9,10 @@ public class Main {
         int k = sc.nextInt();
 
         int[] dp = new int[MAXN+1];
-        Arrays.fill(dp, -1); 
+        Arrays.fill(dp, Integer.MAX_VALUE); 
 
         Deque<Node> q = new ArrayDeque<>();
+        dp[n]=0;
         q.offer(new Node(n, 0));
 
         while(!q.isEmpty()){
@@ -19,17 +20,28 @@ public class Main {
             int num = node.num;
             int cnt = node.cnt;
 
+            if(dp[num]!=cnt) continue;
+            
             if(num==k){
                 System.out.println(cnt);
                 return;
             }
-            if(dp[num]!=-1) continue;
+            
 
-            dp[num]=cnt;
+            if (num * 2 <= MAXN && dp[num * 2] > cnt) {
+                dp[num * 2] = cnt;
+                q.offerFirst(new Node(num * 2, cnt));
+            }
 
-            if(2*num<=MAXN && dp[2*num]==-1) q.offerFirst(new Node(num*2, cnt));
-            if(num>0 && dp[num-1]==-1) q.offerLast(new Node(num-1, cnt+1));
-            if(num<MAXN && dp[num+1]==-1) q.offerLast(new Node(num+1, cnt+1));
+            if (num > 0 && dp[num - 1] > cnt + 1) {
+                dp[num - 1] = cnt + 1;
+                q.offerLast(new Node(num - 1, cnt + 1));
+            }
+
+            if (num < MAXN && dp[num + 1] > cnt + 1) {
+                dp[num + 1] = cnt + 1;
+                q.offerLast(new Node(num + 1, cnt + 1));
+            }
             
         }
     }
